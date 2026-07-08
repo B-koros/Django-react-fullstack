@@ -1,0 +1,152 @@
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+    display:flex;
+    min-height:100vh;
+    background:#f5f7fb;
+}
+
+/* ===========================
+        SIDEBAR
+=========================== */
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    box-shadow:4px 0 20px rgba(0,0,0,.15);
+}
+
+.sidebar h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    margin:18px 0;
+}
+
+.sidebar a{
+    display:block;
+    padding:14px 18px;
+    color:#d1d5db;
+    text-decoration:none;
+    border-radius:10px;
+    transition:.3s;
+    font-size:17px;
+}
+
+.sidebar a:hover{
+    background:#2563eb;
+    color:white;
+    transform:translateX(5px);
+}
+
+/* ===========================
+        MAIN CONTENT
+=========================== */
+
+main{
+    flex:1;
+    margin-left:260px;
+    padding:40px;
+}
+
+/* ===========================
+        HEADINGS
+=========================== */
+
+h1,h2,h3{
+    color:#1f2937;
+    margin-bottom:20px;
+}
+
+p{
+    color:#4b5563;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+/* ===========================
+        BUTTONS
+=========================== */
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* ===========================
+        CARDS
+=========================== */
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    margin-top:20px;
+}
+
+/* ===========================
+        RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:200px;
+    }
+
+    main{
+        margin-left:200px;
+        padding:20px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    main{
+        margin-left:0;
+    }
+
+}

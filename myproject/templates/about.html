@@ -1,0 +1,15 @@
+{%extends  'layout.html' %}
+{%load static%}
+{%block title%}
+About page
+{% endblock %}
+{%block body%}
+ <h1>About</h1>
+   <p> Welcome as this is the aboutpage for out website</p>
+   <p>check out out <a href="/">Home</a>page.</p>
+   <button id="click">Click me to see how js functions</button>
+   
+{%endblock%}
+{%block scripts%}
+    <script src="{% static 'js/main.js'%}"  defer></script>
+{% endblock %}
