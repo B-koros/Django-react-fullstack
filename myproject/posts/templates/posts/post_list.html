@@ -3,5 +3,19 @@
 Post  page
 {% endblock %}
 {%block body%}
+<section>
      <p>This is the post list page</p>
+     {%for post in posts%}
+     <article class="post">
+          <h2><a href=" {% url 'posts:page' slug=post.slug  %}">
+               {{post.title}}
+               </a>
+
+          </h2>
+          <p>{{post.date}}</p>
+          <p>{{post.body}}
+          
+     </article>
+     {%endfor%}
+</section>
 {%endblock%}
