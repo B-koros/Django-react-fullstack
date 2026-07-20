@@ -150,3 +150,25 @@ button:hover{
     }
 
 }
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+.form-group input:focus{
+    border-color:#4f46e5;
+    outline:none;
+}
