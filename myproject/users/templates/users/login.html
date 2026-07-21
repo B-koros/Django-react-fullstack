@@ -1,0 +1,31 @@
+{%extends  'layout.html' %}
+{%block title%}
+Log-in Page
+{% endblock %}
+{%block body%}
+<h1>Welcome,</h1><br>
+<h2>Log-in an existing user</h2>
+<form method="POST">
+    {% csrf_token %}
+
+    {% for field in form %}
+
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+
+            {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+    {% endfor %}
+
+    <button class="btn-submit">Log-in</button>
+</form>
+
+{%endblock%}
