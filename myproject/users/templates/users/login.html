@@ -24,6 +24,9 @@ Log-in Page
         </div>
 
     {% endfor %}
+    {%if request.GET.next%}
+    <input type="hidden"  name ="next" value="{{request.GET.next}}"/>
+    {% endif %}
 
     <button class="btn-submit">Log-in</button>
 </form>

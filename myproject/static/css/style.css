@@ -103,6 +103,27 @@ button{
 button:hover{
     background:#1d4ed8;
 }
+/* logout button*/
+.logout-btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#202c2e00;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+.logout-btn:hover{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#ef4444;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
 
 /* ===========================
         CARDS

@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
-from django.contrib.auth import login 
+from django.contrib.auth import login ,logout
 
 # Create your views here.
 def register(request):
@@ -16,11 +16,18 @@ from django.contrib.auth import login
 
 def login_view(request):
     if request.method == "POST":
-        form = AuthenticationForm(data=request.POST)
-        if form.is_valid():
-            login(request, form.get_user())
-            return redirect("posts:list")
+        form = AuthenticationForm(data=request.POST)#creating a  form  instance wih the data submitted
+        if form.is_valid(): #check whether the entered data exist and correct like in the database 
+            login(request, form.get_user()) #log the user in by calling the login function and passing the request object and the authenticated user instance
+            if 'next' in request.POST:
+                return redirect(request.POST.get('next'))
+            else:
+             return redirect("posts:list") #after successful login, the user is redirected to the post list page using the redirect function and the URL name "posts:list"
     else:
-        form = AuthenticationForm()
+        form = AuthenticationForm() #if the request method is not POST, an empty AuthenticationForm instance is created to display the login form to the user.
 
-    return render(request, "users/login.html", {"form": form})
+    return render(request, "users/login.html", {"form": form})# the login page is rendered if the first  two condictions are not met 
+def  logout_view(request):
+    if request.method == "POST":# check if the request method is POST, indicating that the user has submitted a logout request.
+        logout(request)# log the user out by calling the logout function and passing the request object. This will clear the session data and log the user out of the application.
+        return redirect("posts:list") #after logging out, the user is redirected to the post list page using the redirect function and the URL name "posts:list"
