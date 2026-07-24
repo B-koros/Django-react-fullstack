@@ -124,6 +124,17 @@ button:hover{
     transition:.3s;
     font-size:15px;
 }
+.submit-btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+    margin:10px;
+}
 
 /* ===========================
         CARDS
@@ -173,6 +184,7 @@ button:hover{
 }
 .form-group{
     margin-bottom:20px;
+    margin-top:10px;
 }
 
 .form-group label{
